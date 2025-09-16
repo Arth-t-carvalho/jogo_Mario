@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Jogo do Mario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- a div gameboard e a div principal que tudo detro dela vai funfar ela quem manda  -->
+     <div class="game-board">
+
+        <div id="main-menu" class="menu-screen">
+            <h1>Super Jogo do Mario</h1>
+            <button id="play-button">Play</button>
+            <button id="character-button">Personagem</button>
+            <button id="powers-button">Poderes</button>
+            <button id="credits-button">Créditos</button>
+        </div>
+
+        <div id="character-select" class="menu-screen hidden">
+            <h2>Escolha seu Personagem</h2>
+            <div class="character-grid">
+                <div class="character-option selected" data-character="mario">
+                    <img src="./_media/mario.gif" alt="Mario">
+                    <p>Mario</p>
+                </div>
+                <div class="character-option" data-character="sonic">
+                    <img src="./_media/sonic.gif" alt="Sonic">
+                    <p>Sonic</p>
+                </div>
+                <div class="character-option" data-character="megaman">
+                    <img src="./_media/megaman.gif" alt="Megaman">
+                    <p>Megaman</p>
+                </div>
+                <div class="character-option" data-character="goku">
+                    <img src="./_media/goku.gif" alt="Goku">
+                    <p>Goku</p>
+                </div>
+                <div class="character-option" data-character="link">
+                    <img src="./_media/link.gif" alt="Link">
+                    <p>Link</p>
+                </div>
+                <div class="character-option" data-character="jotaro">
+                    <img src="./_media/jotaro.gif" alt="Jotaro">
+                    <p>Jotaro</p>
+                </div>
+                <div class="character-option" data-character="hollow">
+                    <img src="./_media/hollow.gif" alt="Hollow Knight">
+                    <p>Hollow Knight</p>
+                </div>
+                <div class="character-option" data-character="hornet">
+                    <img src="./_media/hornet.gif" alt="Hornet">
+                    <p>Hornet</p>
+                </div>
+            </div>
+            <button id="back-button">Voltar</button>
+        </div>
+        
+        <div id="power-select" class="menu-screen hidden">
+            <h2>Escolha seu Poder</h2>
+            <div class="character-grid">
+                <div class="character-option selected" data-power="fireball">
+                    <img src="./_media/fireball.png" alt="Fireball">
+                    <p>Fireball</p>
+                </div>
+                <div class="character-option" data-power="star">
+                    <img src="./_media/star.png" alt="Star">
+                    <p>Star</p>
+                </div>
+                <div class="character-option" data-power="flower">
+                    <img src="./_media/flower.png" alt="Flower">
+                    <p>Flower</p>
+                </div>
+            </div>
+            <button id="powers-back-button">Voltar</button>
+        </div>
+
+
+        <div id="credits-screen" class="menu-screen hidden">
+            <h2>Créditos</h2>
+            <div class="credits-list">
+                <h3>Ian</h3>
+                <p>Responsável pelo conceito geral do jogo, criação dos personagens e design visual.</p>
+                <h3>Arthur</h3>
+                <p>Programação do núcleo do jogo, incluindo a lógica de colisão e o sistema de pontuação.</p>
+                <h3>Kauan</h3>
+                <p>Implementação do sistema de menus e da tela de seleção de personagens.</p>
+                <h3>Ruanzin</h3>
+                <p>Desenvolvimento da batalha contra o chefão, incluindo os projéteis e a barra de vida.</p>
+            </div>
+            <button id="credits-back-button">Voltar</button>
+        </div>
+
+        <div id="start-screen" class="menu-screen hidden">
+            <img src="./_imagens/logoSenai.png" alt="" width="350px" id="logo">
+            <h1>Super Jogo do Mario</h1>
+            <label for="nickname">Digite seu Nick:</label>
+            <input type="text" id="nickname" placeholder="Seu Nick Aqui" maxlength="15">
+            <button id="start-button">Iniciar Jogo</button>
+            <button id="start-back-button">Voltar</button>
+        </div>
+
+        <img src="./_imagens/pipe.png" class="pipe">
+        <img src="./_imagens/bullet.png" width="100px" class="bullet">
+        <img src="./_media/mario.gif" class="mario">
+        <img src="./_imagens/clouds.png" class="clouds">
+        <img src="https://www.pngplay.com/wp-content/uploads/12/Mario-Mushroom-Background-PNG.png" width="100px"
+            class="cogumelo">
+        <img src="https://www.pngplay.com/wp-content/uploads/1/Bowser-PNG-Clipart-Background.png" class="boss">
+        <img src="" class="boss-projectile">
+        <img src="./_media/fireball.png" class="mario-projectile">
+
+        <div class="boss-health-bar">
+            <div class="boss-health-bar-fill"></div>
+        </div>
+
+        <div class="score">0</div>
+        <div class="lives">
+            <span>❤️</span>
+            <span id="lives-counter">3</span>
+        </div>
+
+        <div class="game-over-screen">
+            <h2>Game Over</h2>
+            <p>Sua pontuação foi: <span id="final-score">0</span></p>
+            <button id="restart-button" onclick="window.location.reload()">Jogar Novamente</button>
+        </div>
+
+        <div id="win-screen" class="menu-screen hidden">
+            <h2>Você Venceu!</h2>
+            <p>Você derrotou o chefão!</p>
+            <p>Sua pontuação final foi: <span id="win-score">0</span></p>
+            <button onclick="window.location.reload()">Jogar Novamente</button>
+        </div>
+    </div>
+    <div class="rank-button-container">
+        <a href="./_php/rank.php" class="rank-button">Ver Rank</a>
+    </div>
+
+    
+</body>
+<script src="/main.js"></script>
+</html>

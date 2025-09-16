@@ -1,0 +1,395 @@
+        /* CSS INTERNO */
+        :root {
+            --fonte: "Press Start 2P", system-ui;
+            --velocidade: 2s;
+        }
+
+        body {
+            background-color: rgb(150, 84, 8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .press-start-2p-regular {
+            font-family: "Press Start 2P", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .game-board {
+            width: 100%;
+            height: 90vh;
+            border-bottom: 15px solid rgb(35, 160, 35);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(#87ceeb, #e0f6ff);
+        }
+
+        .pipe,
+        .bullet,
+        .cogumelo {
+            position: absolute;
+            bottom: 0;
+            width: 80px;
+            animation: move-enemy var(--velocidade) infinite linear;
+            animation-play-state: paused;
+        }
+
+        .boss {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 150px;
+            z-index: 10;
+        }
+
+        .boss-projectile {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            bottom: 50px;
+            right: 150px;
+            display: none;
+            animation: boss-shot-animation 1.5s linear;
+        }
+
+        .mario-projectile {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            display: none;
+            animation: mario-shot-animation 0.5s linear;
+        }
+
+        .boss-health-bar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 20px;
+            background-color: #ddd;
+            border: 2px solid #333;
+            z-index: 20;
+            display: none;
+        }
+
+        .boss-health-bar-fill {
+            height: 100%;
+            background-color: #ff0000;
+            width: 100%;
+            transition: width 0.3s linear;
+        }
+
+        .mario {
+            width: 150px;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .jump {
+            animation: jump-animation 500ms ease-in-out;
+        }
+
+        .clouds {
+            position: absolute;
+            width: 600px;
+            animation: clouds-animation 10s infinite linear;
+            z-index: 1;
+        }
+
+        .score {
+            font-family: "Press Start 2P", system-ui;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        /* Adicionado para o sistema de vidas */
+        .lives {
+            font-family: var(--fonte);
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            color: white;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            display: none;
+        }
+        
+        /* Estilo geral das telas do menu */
+        .menu-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-family: var(--fonte);
+            z-index: 30;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #win-screen {
+            background-color: #28a745;
+        }
+
+        #win-screen h2 {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 3px 3px 0px #1e7e34;
+        }
+
+        #main-menu button,
+        #start-screen button,
+        #powers-button,
+        #character-button,
+        #credits-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            color: white;
+            background-color: #f7d51d;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--fonte);
+            margin: 10px;
+            text-shadow: 2px 2px 0px #e15f00;
+        }
+        #character-select,
+        #power-select {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            max-width: 800px;
+        }
+
+        #credits-screen {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .credits-list {
+            text-align: left;
+            margin-top: 20px;
+            max-width: 600px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .credits-list h3 {
+            color: #f7d51d;
+            margin-bottom: 5px;
+        }
+
+        .credits-list p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .character-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border 0.3s ease, transform 0.2s ease;
+        }
+
+        .character-option:hover {
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .character-option img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .character-option.selected {
+            border-color: #f7d51d;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        #back-button,
+        #credits-back-button,
+        #start-back-button,
+        #powers-back-button,
+        #restart-button {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #44AF69;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: var(--fonte);
+            border-radius: 5px;
+        }
+
+        .game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: white;
+            font-family: var(--fonte);
+            z-index: 20;
+            display: none;
+        }
+
+        .game-over-screen h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #F8333C;
+            text-shadow: 3px 3px 0px black;
+        }
+
+        .game-over-screen p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .rank-button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .rank-button {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: var(--fonte);
+            color: white;
+            background-color: #007bff;
+            border: 3px solid #0056b3;
+            border-radius: 8px;
+            text-decoration: none;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.2s ease;
+        }
+
+        .rank-button:hover {
+            background-color: #0056b3;
+        }
+
+        #start-screen h1 {
+            margin-bottom: 20px;
+        }
+
+        #start-screen label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #nickname {
+            padding: 10px;
+            font-size: 1rem;
+            font-family: var(--fonte);
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background-color: #333;
+            color: #fff;
+            width: 250px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #nickname:focus {
+            border-color: #f7d51d;
+        }
+
+        #start-button {
+            margin-top: 20px;
+        }
+
+        @keyframes move-enemy {
+            from {
+                right: -80px;
+            }
+
+            to {
+                right: 100%;
+            }
+        }
+
+        @keyframes jump-animation {
+            0% {
+                bottom: 0;
+            }
+
+            40% {
+                bottom: 180px;
+            }
+
+            50% {
+                bottom: 180px;
+            }
+
+            100% {
+                bottom: 0;
+            }
+        }
+
+        @keyframes clouds-animation {
+            from {
+                right: -550px;
+            }
+
+            to {
+                right: 100%
+            }
+        }
+
+        @keyframes boss-shot-animation {
+            from {
+                right: 150px;
+            }
+
+            to {
+                right: 100%;
+            }
+        }
+
+        @keyframes mario-shot-animation {
+            from {
+                left: 150px;
+            }
+
+            to {
+                left: 100%;
+            }
+        }
